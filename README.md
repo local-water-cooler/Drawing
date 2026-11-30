@@ -57,6 +57,7 @@ This project demonstrates fundamental Python graphics concepts:
 
 ```text
 .
-├── my_drawing.py    # Main drawing program
-└── README.md        # Project documentation
+├── my_drawing.py          # Main drawing program
+└── README.md              # Project documentation
+└── Chicken_eat_rock.png   # Screenshot of drawing
 ```
