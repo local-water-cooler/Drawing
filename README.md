@@ -1,58 +1,62 @@
-# Green Screen Photo Editor (`photoshop.py`)
+# Chicken Drawing with Python
 
-A simple Python program built for **stanCode** coursework that performs green screen background replacement (chroma keying) using the custom `SimpleImage` library and Pillow.
+A simple computer graphics project that uses Python and the `campy` library to draw a chicken in an outdoor scene. The drawing is created by combining basic geometric shapes and displaying them in a graphical window.
 
----
+## Features
 
-## 🌟 Features
+- An 800 × 500 pixel graphical window titled `chicken`.
+- A chicken with a body, head, wing, beak, eye, tail, legs, and feet.
+- A background featuring a yellow sun, light green ground, and triangular decorations.
+- Custom fill colors, object positioning, and shape layering.
 
-- **Chroma Key Background Replacement:** Replaces a green screen background in a portrait (`Emma.jpeg`) with a custom background image (`Shrek.jpg`).
-- **Smart Filtering Logic:**
-  - **Thresholding:** Detects green pixels based on a calculated color average and threshold multiplier (`THRESHOLD = 1.25`).
-  - **Dark Pixel Protection:** Prevents black pixels from being incorrectly replaced (`BLACK = 115`).
-  - **Region Masking:** Protects specific areas of the foreground subject (e.g., specific shirt coordinates) from being altered.
+## Requirements
 
----
+- Python 3
+- `campy` library
+- A desktop environment capable of displaying graphical windows
 
-## 📂 Project Structure
+## Installation
 
-Ensure your project directory is organized as follows before running the script:
+Install the required library using pip:
 
-```text
-├── photoshop.py         # Main script containing the green screen logic
-├── simpleimage.py       # stanCode SimpleImage wrapper library
-└── images/
-    ├── Emma.jpeg        # Foreground portrait with a green screen
-    └── Shrek.jpg        # Background image
+```bash
+python3 -m pip install campy
 ```
 
----
+## How to Run
 
-## ⚙️ Prerequisites & Dependencies
+Navigate to the directory containing `my_drawing.py` and run:
 
-To run this program, you need:
-- **Python 3.x** installed on your system.
-- The **Pillow** library (required by `simpleimage.py`). You can install it via pip if you haven't already:
-  ```bash
-  pip install Pillow
-  ```
+```bash
+python3 my_drawing.py
+```
 
----
+A graphical window will open and display the chicken illustration.
 
-## 🚀 How to Run
+## Graphics Objects
 
-1. Open your terminal or command prompt.
-2. Navigate to the directory containing your project files.
-3. Execute the script using Python:
-   ```bash
-   python photoshop.py
-   ```
-4. The modified image will pop up in an external viewer window once processing is complete.
+| Object | Purpose |
+| --- | --- |
+| `GWindow` | Creates the graphical window. |
+| `GRect` | Draws the chicken's body, head, beak, tail, feet, and ground. |
+| `GOval` | Draws the wing, eye, and sun. |
+| `GLine` | Draws the legs and head feathers. |
+| `GPolygon` | Draws triangular background decorations. |
 
----
+## Learning Objectives
 
-## 🛠️ Code Customization
+This project demonstrates fundamental Python graphics concepts:
 
-You can tweak the constants at the top of `photoshop.py` to fine-tune the green screen effect:
-- `THRESHOLD`: Adjusts how sensitive the program is to green tones.
-- `BLACK`: Controls the minimum brightness threshold to protect dark/black pixels.
+- Creating and manipulating graphical objects.
+- Understanding the two-dimensional coordinate system.
+- Setting object dimensions, positions, and fill colors.
+- Controlling drawing layers through the order of `window.add()` calls.
+- Organizing a Python program with a `main()` function and an entry-point guard.
+
+## Project Structure
+
+```text
+.
+├── my_drawing.py    # Main drawing program
+└── README.md        # Project documentation
+```
